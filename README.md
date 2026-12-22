@@ -10,6 +10,13 @@ npm run dev      # buka http://localhost:5173
 npm run build    # hasil siap unggah di folder dist/
 ```
 
+## Website online
+
+https://yasindigitalid.github.io/cv-portfolio/
+
+Setiap `git push` ke `main` memperbarui website lewat
+`.github/workflows/deploy.yml` (sekitar satu sampai dua menit).
+
 ## Yang perlu diganti
 
 | Apa | Di mana |
@@ -33,7 +40,7 @@ Teks di atas kedua warna utama selalu putih, jadi pilih warna yang cukup gelap.
 3. Nama file menjadi judul. Awali dengan angka untuk mengatur urutan,
    mis. `01-Surat PT Dinamika.pdf`; angkanya tidak ditampilkan.
 4. Untuk menghapus, hapus filenya dari folder tersebut.
-5. Jalankan `npm run build` dan unggah ulang `dist/` agar pengunjung melihatnya.
+5. Commit dan `git push` agar pengunjung melihatnya.
 
 Tombol unggah hanya ada saat `npm run dev`. Tutupi NIK, alamat, dan data
 sensitif lain sebelum mengunggah.

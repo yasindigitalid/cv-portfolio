@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import publicUrl from '../utils/publicUrl.js';
 
 // Menampilkan inisial jika file gambar belum ada atau salah path.
 export default function SmartImage({ src, alt, className = '', ...rest }) {
@@ -23,7 +24,7 @@ export default function SmartImage({ src, alt, className = '', ...rest }) {
 
   return (
     <img
-      src={src}
+      src={publicUrl(src)}
       alt={alt}
       className={`object-cover ${className}`}
       onError={() => setFailed(true)}

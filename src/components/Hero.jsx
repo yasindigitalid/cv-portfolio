@@ -1,5 +1,6 @@
 import { cvData } from '../data/cvData.js';
 import hyphenate from '../utils/hyphenate.js';
+import publicUrl from '../utils/publicUrl.js';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
 import SmartImage from './SmartImage.jsx';
@@ -44,7 +45,7 @@ export default function Hero() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
-              href={profile.cvFile}
+              href={publicUrl(profile.cvFile)}
               download
               className={`${buttonBase} bg-brand text-white hover:bg-brand-bright`}
             >
