@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Format warna: angka R G B dipisah spasi, tanpa koma. */
+:root {
+  /* GANTI: warna utama 1, biru tua (tombol, sisi kiri Contact). #015172 */
+  --color-brand: 1 81 114;
+  /* GANTI: warna utama 2, biru terang (aksen, sisi kanan Contact). #00799E */
+  --color-brand-bright: 0 121 158;
+  /* Aksen untuk teks, ikon, dan garis */
+  --color-accent: var(--color-brand-bright);
+
+  --color-base: 255 255 255;
+  --color-surface: 245 249 250;
+  --color-ink: 20 36 44;
+  --color-muted: 78 94 102;
+  --color-line: 214 225 230;
+  color-scheme: light;
+}
+
+.dark {
+  /* GANTI: versi lebih terang dari warna 2, untuk mode gelap. #64C3DF */
+  --color-accent: 100 195 223;
+
+  --color-base: 15 24 29;
+  --color-surface: 22 34 40;
+  --color-ink: 233 240 243;
+  --color-muted: 160 176 184;
+  --color-line: 44 60 68;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-base font-body leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-heading;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
+  }
+
+  /* Teks paragraf rata kiri-kanan di semua ukuran layar.
+     Titik penggal kata disisipkan oleh src/utils/hyphenate.js. */
+  .prose-text {
+    text-align: justify;
+    hyphens: manual;
+  }
+}

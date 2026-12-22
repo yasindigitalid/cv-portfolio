@@ -1,0 +1,216 @@
+/**
+ * ============================================================
+ *  SEMUA KONTEN WEBSITE ADA DI FILE INI
+ * ============================================================
+ *  - Gambar      : simpan di /public/images/
+ *  - File PDF CV : simpan sebagai /public/cv.pdf
+ *  - Tambah item : salin satu blok { ... }, tempel, lalu ubah isinya
+ *  - Hapus item  : hapus satu blok { ... } beserta koma setelahnya
+ *  - Ikon        : pakai nama yang terdaftar di src/components/Icon.jsx
+ *  - Section yang datanya kosong ([]) otomatis disembunyikan
+ *
+ *  Komentar "GANTI" menandai bagian yang masih perlu Anda isi.
+ * ============================================================
+ */
+export const cvData = {
+  // ---------- PROFIL ----------
+  profile: {
+    name: 'Muhamad Yasin Iskandar',
+    shortName: 'Yasin Iskandar', // tampil di navbar
+    title: 'Digital Marketing Specialist',
+    tagline:
+      'Iklan mendatangkan orang, website yang meyakinkan mereka untuk membeli. Sejak 2017 saya menangani iklan, SEO, dan website perusahaan.',
+    photo: '/images/profil.jpg',
+    photoAlt: 'Foto Muhamad Yasin Iskandar mengenakan jas dan dasi',
+    cvFile: '/cv.pdf', // GANTI: timpa file public/cv.pdf dengan CV Anda
+  },
+
+  // ---------- TENTANG SAYA ----------
+  // Satu string = satu paragraf
+  about: [
+    'Halo, saya Yasin. Saya belajar pemasaran sejak SMK dan mulai menangani iklan digital pada 2017, saat masih kuliah di Yogyakarta. Sejak itu saya sudah bekerja untuk tiga perusahaan, dari memasang iklan dan mengoptimasi kata kunci sampai mengembangkan websitenya.',
+    'Iklan, SEO, dan website sering dipegang orang yang berbeda. Saya terbiasa mengerjakan ketiganya. Jadi kalau iklan ramai diklik tetapi penjualan masih sepi, saya bisa memeriksa iklannya, halaman tujuannya, dan kata kuncinya, lalu langsung memperbaiki bagian yang bermasalah.',
+    'Materi gambar dan videonya juga bisa saya siapkan sendiri dengan Photoshop, CorelDRAW, dan Premiere Pro. Di luar pekerjaan, saya main bola, membaca, dan mengutak-atik komputer.',
+  ],
+
+  // ---------- KONTAK ----------
+  // `href` boleh dihapus jika tidak perlu bisa diklik.
+  // Alamat lengkap sengaja tidak dicantumkan karena website bisa dilihat siapa saja.
+  contacts: [
+    { icon: 'location', label: 'Lokasi', value: 'Kota Tangerang, Banten' },
+    {
+      icon: 'email',
+      label: 'Email',
+      value: 'muhamadyasiniskandar.id@gmail.com',
+      href: 'mailto:muhamadyasiniskandar.id@gmail.com',
+    },
+    {
+      icon: 'phone',
+      label: 'Telepon',
+      value: '0813-9866-5959',
+      href: 'tel:+6281398665959',
+    },
+    // GANTI: hapus tanda // di bawah dan isi username LinkedIn Anda
+    // {
+    //   icon: 'linkedin',
+    //   label: 'LinkedIn',
+    //   value: 'linkedin.com/in/username',
+    //   href: 'https://www.linkedin.com/in/username',
+    // },
+  ],
+
+  // GANTI: isi akun media sosial Anda. Contoh:
+  // { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/username' },
+  socials: [],
+
+  // ---------- PENGALAMAN KERJA ----------
+  // Urutkan dari yang terbaru
+  experience: [
+    {
+      position: 'Digital Marketing Specialist',
+      company: 'PT. Groundcheck Inti Indonesia',
+      period: '2022 – Sekarang',
+      current: true, // true = masih bekerja di sini
+      points: [
+        'Merencanakan sekaligus menjalankan iklan dan media sosial perusahaan.',
+        'Mengembangkan website perusahaan dan menangani SEO-nya.',
+        'Mengarahkan semua kegiatan itu ke dua tujuan: merek yang lebih dikenal dan penjualan yang meningkat.',
+      ],
+    },
+    {
+      position: 'Digital Advertiser & WordPress Developer',
+      company: 'PT. Dinamika Inovasi Global Indonesia',
+      period: '2021 – 2022',
+      points: [
+        'Bertanggung jawab mendatangkan calon pelanggan (lead) lewat iklan Facebook dan Instagram.',
+        'Mengembangkan website perusahaan dengan WordPress sambil tetap menjalankan iklannya.',
+      ],
+    },
+    {
+      position: 'Digital Advertiser & SEO',
+      company: 'CV. Hammus Creative Land',
+      period: '2017 – 2019',
+      points: [
+        'Menjalankan iklan Facebook dan Instagram, serta iklan Google Search untuk website utama perusahaan.',
+        'Mengoptimasi kata kunci supaya website lebih mudah ditemukan di Google.',
+      ],
+    },
+  ],
+
+  // ---------- PENDIDIKAN ----------
+  education: [
+    {
+      degree: 'S1 Perbankan Syariah',
+      institution: 'STEBI Al-Muhsin Yogyakarta',
+      period: '2015 – 2020',
+      description:
+        'Kuliah sambil bekerja. Sejak 2017 saya sudah menangani iklan dan SEO di CV. Hammus Creative Land.',
+    },
+    {
+      degree: 'Jurusan Pemasaran',
+      institution: 'SMK Bandara',
+      period: '2009 – 2012',
+      description: 'Di sini saya mulai mempelajari dasar pemasaran, bidang yang saya tekuni sampai sekarang.',
+    },
+    // Hapus tanda // jika ingin menampilkan jenjang sebelumnya
+    // { degree: 'MTs', institution: 'MTs Nurul Khairat', period: '2006 – 2009' },
+    // { degree: 'MI', institution: 'MI Sullamun Najah', period: '2000 – 2006' },
+  ],
+
+  // ---------- KEAHLIAN ----------
+  // `icon` opsional
+  skills: [
+    {
+      group: 'Iklan digital',
+      items: [
+        { name: 'Meta Ads', icon: 'meta' },
+        { name: 'Google Ads', icon: 'googleads' },
+        { name: 'TikTok Ads', icon: 'tiktok' },
+        { name: 'Marketplace', icon: 'marketplace' },
+      ],
+    },
+    {
+      group: 'SEO, website, dan AI',
+      items: [
+        { name: 'SEO', icon: 'search' },
+        { name: 'WordPress', icon: 'wordpress' },
+        { name: 'AI Operator', icon: 'ai' },
+      ],
+    },
+    {
+      group: 'Desain dan video',
+      items: [
+        { name: 'Adobe Photoshop', icon: 'image' },
+        { name: 'Adobe Premiere Pro', icon: 'video' },
+        { name: 'CorelDRAW', icon: 'coreldraw' },
+      ],
+    },
+  ],
+
+  // ---------- PROYEK ----------
+  // GANTI: isi dengan kampanye atau website yang pernah Anda kerjakan.
+  // Selama kosong, section dan menu Projects tidak ditampilkan. Contoh:
+  // {
+  //   title: 'Website PT ...',
+  //   image: '/images/project-1.jpg', // rasio 16:10, mis. 1200x750
+  //   description: 'Apa masalahnya, apa yang Anda kerjakan, apa hasilnya.',
+  //   tags: ['WordPress', 'SEO'],
+  //   live: 'https://...', // hapus baris ini jika tidak ada tautan
+  // },
+  projects: [],
+
+  // ---------- DOKUMEN ----------
+  // File tidak ditulis di sini. Unggah lewat tombol di section Documents saat
+  // `npm run dev`, atau taruh langsung di src/assets/documents/<folder>/.
+  // Nama file menjadi judul. Kelompok yang kosong tidak tampil bagi pengunjung.
+  documents: [
+    { folder: 'surat-kerja', title: 'Surat pengalaman kerja' },
+    { folder: 'portofolio', title: 'Portofolio' },
+  ],
+  uploader: {
+    button: 'Unggah file',
+    hint: 'PDF, JPG, PNG, atau WebP, maksimal 20 MB. Nama file akan menjadi judul. Tombol ini hanya terlihat di komputer Anda.',
+    saving: 'Menyimpan…',
+    saved: 'File tersimpan.',
+  },
+
+  // ---------- FORM KONTAK ----------
+  contactForm: {
+    recipient: 'muhamadyasiniskandar.id@gmail.com',
+    intro:
+      'Perusahaan Anda butuh orang yang bisa memegang iklan, SEO, dan website sekaligus? Ceritakan kebutuhannya di sini, saya akan membalas lewat email.',
+    subject: 'Pesan dari website CV',
+    nameLabel: 'Nama',
+    emailLabel: 'Email',
+    messageLabel: 'Pesan',
+    submitLabel: 'Kirim lewat email',
+    sentMessage:
+      'Aplikasi email Anda seharusnya sudah terbuka dengan pesan siap kirim. Jika tidak, kirim langsung ke',
+  },
+
+  // ---------- LABEL ANTARMUKA ----------
+  // Ubah hanya jika ingin mengganti bahasa. `id` jangan diubah.
+  sections: [
+    { id: 'about', label: 'About', icon: 'user' },
+    { id: 'experience', label: 'Experience', icon: 'briefcase' },
+    { id: 'education', label: 'Education', icon: 'book' },
+    { id: 'skills', label: 'Skills', icon: 'tool' },
+    { id: 'projects', label: 'Projects', icon: 'folder' },
+    { id: 'documents', label: 'Documents', icon: 'document' },
+    { id: 'contact', label: 'Contact', icon: 'email' },
+  ],
+  ui: {
+    downloadCv: 'Download CV',
+    contactMe: 'Contact Me',
+    live: 'Live',
+    github: 'GitHub',
+    openPdf: 'Buka PDF',
+    closePreview: 'Tutup pratinjau',
+    skipToContent: 'Langsung ke konten',
+    mainNav: 'Navigasi utama',
+    openMenu: 'Buka menu',
+    closeMenu: 'Tutup menu',
+    lightMode: 'Ganti ke mode terang',
+    darkMode: 'Ganti ke mode gelap',
+  },
+};

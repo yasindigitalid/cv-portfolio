@@ -1,0 +1,45 @@
+# Website CV / Portofolio
+
+React, Vite, Tailwind CSS v3, Framer Motion, react-icons.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev      # buka http://localhost:5173
+npm run build    # hasil siap unggah di folder dist/
+```
+
+## Yang perlu diganti
+
+| Apa | Di mana |
+| --- | --- |
+| Foto profil | Timpa `public/images/profil.jpg` (rasio 4:5, mis. 800x1000) |
+| PDF CV | Timpa `public/cv.pdf` |
+| Gambar proyek | Timpa `public/images/project-1.jpg` dst. (rasio 16:10) |
+| Semua teks & data | `src/data/cvData.js`, cari komentar `GANTI` |
+| Dua warna utama | `src/index.css`, cari komentar `GANTI` (baris 8, 10, dan 24) |
+| Font | `index.html` (link Google Fonts) dan `fontFamily` di `tailwind.config.js` |
+| Judul & deskripsi untuk Google | `index.html`, bagian `<title>` dan `description` |
+
+Format warna adalah angka RGB dipisah spasi, mis. `#015172` ditulis `1 81 114`.
+Teks di atas kedua warna utama selalu putih, jadi pilih warna yang cukup gelap.
+
+## Surat pengalaman kerja dan portofolio
+
+1. Jalankan `npm run dev`, buka section Documents, lalu klik **Unggah file**.
+2. File tersimpan di `src/assets/documents/surat-kerja/` atau `portofolio/`.
+   Menaruh file langsung di folder itu juga bisa.
+3. Nama file menjadi judul. Awali dengan angka untuk mengatur urutan,
+   mis. `01-Surat PT Dinamika.pdf`; angkanya tidak ditampilkan.
+4. Untuk menghapus, hapus filenya dari folder tersebut.
+5. Jalankan `npm run build` dan unggah ulang `dist/` agar pengunjung melihatnya.
+
+Tombol unggah hanya ada saat `npm run dev`. Tutupi NIK, alamat, dan data
+sensitif lain sebelum mengunggah.
+
+## Form kontak
+
+Form membuka aplikasi email pengunjung dengan pesan yang sudah terisi.
+Untuk pengiriman langsung, ubah `handleSubmit` di `src/components/ContactForm.jsx`
+(misalnya ke Formspree atau EmailJS).
