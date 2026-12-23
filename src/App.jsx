@@ -30,15 +30,12 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        {/* Latar gradasi di belakang panel, diatur di .panels pada index.css */}
-        <div className="panels">
-          <About />
-          <Experience />
-          <Education />
-          <Skills />
-          <Projects />
-          <Documents />
-        </div>
+        <About />
+        <Experience />
+        <Education />
+        <Skills />
+        <Projects />
+        <Documents />
         <Contact />
       </main>
     </MotionConfig>

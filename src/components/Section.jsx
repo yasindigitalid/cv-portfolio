@@ -2,10 +2,10 @@ import { cvData } from '../data/cvData.js';
 import SectionHeading from './SectionHeading.jsx';
 
 /**
- * Kerangka semua section: satu panel berisi judul di kolom kiri, isi di kolom kanan.
+ * Kerangka semua section: judul di kolom kiri, isi di kolom kanan.
  * `stacked` menaruh judul di atas isi (untuk grid selebar container).
  */
-export default function Section({ id, stacked = false, children }) {
+export default function Section({ id, stacked = false, tinted = false, children }) {
   const { label } = cvData.sections.find((section) => section.id === id);
   const headingId = `${id}-heading`;
 
@@ -13,10 +13,10 @@ export default function Section({ id, stacked = false, children }) {
     <section
       id={id}
       aria-labelledby={headingId}
-      className="panel"
+      className={`py-20 lg:py-28 ${tinted ? 'bg-surface' : ''}`}
     >
       <div
-        className={`grid gap-8 ${
+        className={`container-page grid gap-10 ${
           stacked ? '' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16'
         }`}
       >

@@ -16,11 +16,6 @@
   --color-ink: 20 36 44;
   --color-muted: 78 94 102;
   --color-line: 214 225 230;
-
-  /* GANTI: warna gradasi di belakang panel section */
-  --backdrop-1: #d3e9f1;
-  --backdrop-2: #eef6f9;
-  --backdrop-3: #b9dbe7;
   color-scheme: light;
 }
 
@@ -33,10 +28,6 @@
   --color-ink: 233 240 243;
   --color-muted: 160 176 184;
   --color-line: 44 60 68;
-
-  --backdrop-1: #0f3445;
-  --backdrop-2: #0f1c23;
-  --backdrop-3: #0a4a61;
   color-scheme: dark;
 }
 
@@ -70,23 +61,6 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-container px-5 sm:px-8;
-  }
-
-  .panels {
-    @apply grid gap-3 px-2.5 py-3 sm:gap-6 sm:px-8 sm:py-8 lg:gap-8 lg:py-12;
-    background: linear-gradient(
-      165deg,
-      var(--backdrop-1),
-      var(--backdrop-2) 22%,
-      var(--backdrop-3) 48%,
-      var(--backdrop-2) 74%,
-      var(--backdrop-3)
-    );
-  }
-
-  /* Tepi panel sejajar dengan logo dan teks pembuka */
-  .panel {
-    @apply mx-auto w-full min-w-0 max-w-[calc(theme(maxWidth.container)-4rem)] scroll-mt-4 rounded-2xl bg-base/80 px-4 py-10 sm:p-10 lg:rounded-3xl lg:px-12 lg:py-16;
   }
 
   /* Teks paragraf rata kiri-kanan di semua ukuran layar.

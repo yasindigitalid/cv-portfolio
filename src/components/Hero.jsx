@@ -40,7 +40,7 @@ export default function Hero() {
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 0.6, delay: 0.1, ease: easing }}
-          className="flex-1 origin-bottom bg-brand-bright lg:-mb-36"
+          className="flex-1 origin-bottom bg-brand-bright"
         />
       </div>
 
