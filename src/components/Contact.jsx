@@ -1,64 +1,72 @@
-import { motion } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
 import hyphenate from '../utils/hyphenate.js';
-import ContactForm from './ContactForm.jsx';
+import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
 import SectionHeading from './SectionHeading.jsx';
 import SocialLinks from './SocialLinks.jsx';
 
-const { contactForm, sections } = cvData;
+const { contact, hobbies, sections } = cvData;
 const { label } = sections.find(({ id }) => id === 'contact');
+const headingClass = 'text-3xl sm:text-4xl';
 
-const panel = {
-  hidden: { scaleX: 0 },
-  visible: { scaleX: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
-
-// Bidang warna yang melebar dari tepi layar saat section terlihat.
-function ColorPanel({ className, colorClass, children }) {
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      className="relative overflow-hidden py-16 lg:py-28"
-    >
-      <motion.div
-        aria-hidden="true"
-        variants={panel}
-        className={`absolute inset-0 ${colorClass}`}
-      />
-      <div className={`relative w-full px-5 sm:px-8 lg:max-w-[600px] ${className}`}>
-        {children}
-      </div>
-    </motion.div>
-  );
-}
-
-// Dua bidang warna: berdampingan di desktop, bertumpuk di layar kecil.
+// Kontak di kiri, hobi di kanan.
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="grid text-white lg:grid-cols-2"
-    >
-      <ColorPanel colorClass="origin-left bg-brand" className="lg:ml-auto lg:pr-16">
-        <SectionHeading id="contact-heading" className="text-4xl sm:text-5xl">
-          {label}
-        </SectionHeading>
-        <Reveal delay={0.3}>
-          <p className="prose-text mt-6 max-w-md text-lg">{hyphenate(contactForm.intro)}</p>
-          <div className="mt-8 empty:hidden">
-            <SocialLinks />
+    <section id="contact" aria-labelledby="contact-heading" className="py-20 lg:py-28">
+      <div className="container-page grid gap-16 lg:grid-cols-2 lg:gap-32">
+        <div>
+          <SectionHeading id="contact-heading" className={headingClass}>
+            {label}
+          </SectionHeading>
+          <Reveal>
+            <p className="prose-text mt-6 max-w-md text-lg text-muted">
+              {hyphenate(contact.intro)}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {contact.actions.map(({ icon, label: action, href }, index) => (
+                <a
+                  key={href}
+                  href={href}
+                  className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-medium transition duration-300 hover:bg-brand hover:text-white ${
+                    index === 0
+                      ? 'bg-brand-bright text-brand'
+                      : 'border border-ink/30 hover:border-brand'
+                  }`}
+                >
+                  <Icon name={icon} />
+                  {action}
+                </a>
+              ))}
+            </div>
+            <div className="mt-8 empty:hidden">
+              <SocialLinks />
+            </div>
+          </Reveal>
+        </div>
+
+        {hobbies.items.length > 0 && (
+          <div>
+            <SectionHeading id="hobbies-heading" className={headingClass}>
+              {hobbies.title}
+            </SectionHeading>
+            <ul className="mt-6 divide-y divide-line">
+              {hobbies.items.map(({ name, icon }, index) => (
+                <Reveal
+                  as="li"
+                  key={name}
+                  delay={index * 0.1}
+                  className="flex items-center gap-5 py-5 first:pt-0 last:pb-0"
+                >
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand-bright text-brand">
+                    <Icon name={icon} className="h-6 w-6" />
+                  </span>
+                  <span className="text-xl font-medium">{name}</span>
+                </Reveal>
+              ))}
+            </ul>
           </div>
-        </Reveal>
-      </ColorPanel>
-      <ColorPanel colorClass="origin-right bg-brand-bright" className="text-brand lg:mr-auto lg:pl-16">
-        <Reveal delay={0.3}>
-          <ContactForm />
-        </Reveal>
-      </ColorPanel>
+        )}
+      </div>
     </section>
   );
 }

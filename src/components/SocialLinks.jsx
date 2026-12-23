@@ -13,7 +13,7 @@ export default function SocialLinks() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="grid h-12 w-12 place-items-center rounded-full border border-white/50 transition-colors duration-300 hover:bg-white hover:text-brand focus-visible:outline-white"
+            className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 transition-colors duration-300 hover:bg-brand-bright hover:text-brand"
           >
             <Icon name={icon} />
           </a>

@@ -19,6 +19,7 @@ import {
   FiMail,
   FiMapPin,
   FiMenu,
+  FiMonitor,
   FiMoon,
   FiPhone,
   FiSearch,
@@ -32,6 +33,7 @@ import {
   FiX,
   FiYoutube,
 } from 'react-icons/fi';
+import { FaRegFutbol } from 'react-icons/fa6';
 import {
   SiBootstrap,
   SiCoreldraw,
@@ -82,6 +84,9 @@ const icons = {
   close: FiX,
   sun: FiSun,
   moon: FiMoon,
+  // Hobi
+  football: FaRegFutbol,
+  computer: FiMonitor,
   // Media sosial
   github: FiGithub,
   linkedin: FiLinkedin,

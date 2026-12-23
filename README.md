@@ -45,8 +45,7 @@ Pilih warna 1 yang gelap (teks di atasnya putih) dan warna 2 yang terang (teks d
 Tombol unggah hanya ada saat `npm run dev`. Tutupi NIK, alamat, dan data
 sensitif lain sebelum mengunggah.
 
-## Form kontak
+## Kontak dan hobi
 
-Form membuka aplikasi email pengunjung dengan pesan yang sudah terisi.
-Untuk pengiriman langsung, ubah `handleSubmit` di `src/components/ContactForm.jsx`
-(misalnya ke Formspree atau EmailJS).
+Kalimat ajakan, tombol email dan telepon, serta daftar hobi diatur di
+`src/data/cvData.js`, bagian `contact` dan `hobbies`.

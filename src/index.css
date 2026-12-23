@@ -4,9 +4,9 @@
 
 /* Format warna: angka R G B dipisah spasi, tanpa koma. */
 :root {
-  /* GANTI: warna utama 1, gelap (sisi kiri Contact, teks di atas kuning). #222129 */
+  /* GANTI: warna utama 1, gelap (sisi kiri Documents, teks di atas kuning). #222129 */
   --color-brand: 34 33 41;
-  /* GANTI: warna utama 2, kuning (tombol, garis, sisi kanan Contact). #FECB00 */
+  /* GANTI: warna utama 2, kuning (tombol, garis, sisi kanan Documents). #FECB00 */
   --color-brand-bright: 254 203 0;
   /* Aksen untuk teks dan ikon. Gelap di mode terang karena kuning di atas
      putih tidak terbaca; kuning di mode gelap. */
@@ -61,6 +61,21 @@
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-container px-5 sm:px-8;
+  }
+
+  /* Warna teks, tombol, dan garis di atas dua panel Documents */
+  .tone-dark {
+    --color-accent: var(--color-brand-bright);
+    --color-base: var(--color-brand);
+    --color-muted: 200 199 208;
+    @apply text-white;
+  }
+
+  .tone-bright {
+    --color-accent: var(--color-brand);
+    --color-base: 255 255 255;
+    --color-muted: var(--color-brand);
+    @apply text-brand;
   }
 
   /* Teks paragraf rata kiri-kanan di semua ukuran layar.

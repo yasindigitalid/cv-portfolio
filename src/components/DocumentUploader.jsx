@@ -38,7 +38,7 @@ export default function DocumentUploader({ folder, label }) {
 
   return (
     <div className="rounded-xl border-2 border-dashed border-muted/40 p-5">
-      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg bg-brand-bright px-5 font-medium text-brand transition duration-300 focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent hover:bg-brand hover:text-white">
+      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg bg-accent px-5 font-medium text-[rgb(var(--color-base))] transition duration-300 focus-within:outline focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent hover:opacity-85">
         <Icon name="upload" />
         {uploader.button}
         <input

@@ -174,18 +174,28 @@ export const cvData = {
     saved: 'File tersimpan.',
   },
 
-  // ---------- FORM KONTAK ----------
-  contactForm: {
-    recipient: 'muhamadyasiniskandar.id@gmail.com',
+  // ---------- AJAKAN KONTAK ----------
+  contact: {
     intro:
-      'Perusahaan Anda butuh orang yang bisa memegang iklan, SEO, dan website sekaligus? Ceritakan kebutuhannya di sini, saya akan membalas lewat email.',
-    subject: 'Pesan dari website CV',
-    nameLabel: 'Nama',
-    emailLabel: 'Email',
-    messageLabel: 'Pesan',
-    submitLabel: 'Kirim lewat email',
-    sentMessage:
-      'Aplikasi email Anda seharusnya sudah terbuka dengan pesan siap kirim. Jika tidak, kirim langsung ke',
+      'Perusahaan Anda butuh orang yang bisa memegang iklan, SEO, dan website sekaligus? Ceritakan kebutuhannya lewat email atau telepon.',
+    actions: [
+      {
+        icon: 'email',
+        label: 'Kirim email',
+        href: 'mailto:muhamadyasiniskandar.id@gmail.com?subject=Pesan%20dari%20website%20CV',
+      },
+      { icon: 'phone', label: 'Telepon', href: 'tel:+6281398665959' },
+    ],
+  },
+
+  // ---------- HOBI ----------
+  hobbies: {
+    title: 'Hobi',
+    items: [
+      { name: 'Main bola', icon: 'football' },
+      { name: 'Membaca', icon: 'book' },
+      { name: 'Mengutak-atik komputer', icon: 'computer' },
+    ],
   },
 
   // ---------- LABEL ANTARMUKA ----------

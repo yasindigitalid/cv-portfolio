@@ -5,19 +5,19 @@ const { ui } = cvData;
 
 const cardClass = 'group block w-full text-left';
 const frameClass =
-  'grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-300 group-hover:border-brand-bright';
+  'grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-white text-brand';
 
 // PDF dibuka di tab baru, gambar dibuka sebagai pratinjau.
 export default function DocumentCard({ title, url, isPdf, onPreview }) {
   const caption = (
-    <span className="mt-3 block break-words font-medium">{title}</span>
+    <span className="mt-3 block break-words font-medium decoration-2 underline-offset-4 group-hover:underline">{title}</span>
   );
 
   if (isPdf) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" className={cardClass}>
         <span className={frameClass}>
-          <span className="flex flex-col items-center gap-2 text-accent">
+          <span className="flex flex-col items-center gap-2">
             <Icon name="document" className="h-10 w-10" />
             <span className="text-sm font-medium">{ui.openPdf}</span>
           </span>
