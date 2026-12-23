@@ -15,12 +15,12 @@ export default function DocumentCard({ title, note, hideTitle, url, onPreview })
         className={
           hideTitle
             ? 'sr-only'
-            : 'mt-3 block break-words font-medium'
+            : 'mt-3 block break-words text-sm font-medium sm:text-[1rem]'
         }
       >
         {title}
       </span>
-      {note && <span className="mt-0.5 block text-sm text-muted">{note}</span>}
+      {note && <span className="mt-0.5 block text-[0.8125rem] text-muted sm:text-sm">{note}</span>}
     </button>
   );
 }

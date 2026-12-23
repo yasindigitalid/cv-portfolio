@@ -53,7 +53,7 @@ export default function Documents() {
             </SectionHeading>
             <Reveal delay={0.3}>
               {items.length > 0 && (
-                <ul className="mt-8 grid gap-6 sm:grid-cols-2">
+                <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-6">
                   {items.map((item) => (
                     <li key={item.fileName}>
                       <DocumentCard {...item} onPreview={() => setPreview(item)} />
