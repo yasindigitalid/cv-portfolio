@@ -98,23 +98,16 @@ export const cvData = {
   ],
 
   // ---------- PENDIDIKAN ----------
+  // Urut dari yang paling awal. `major` (jurusan) boleh dihapus.
   education: [
+    { institution: 'MI Sullamun Najah', period: '2000 – 2006' },
+    { institution: 'MTs Nurul Khairat', period: '2006 – 2009' },
+    { institution: 'SMK Bandara', major: 'Pemasaran', period: '2009 – 2012' },
     {
-      degree: 'S1 Perbankan Syariah',
       institution: 'STEBI Al-Muhsin Yogyakarta',
+      major: 'Perbankan Syariah',
       period: '2015 – 2020',
-      description:
-        'Kuliah sambil bekerja. Sejak 2017 saya sudah menangani iklan dan SEO di CV. Hammus Creative Land.',
     },
-    {
-      degree: 'Jurusan Pemasaran',
-      institution: 'SMK Bandara',
-      period: '2009 – 2012',
-      description: 'Di sini saya mulai mempelajari dasar pemasaran, bidang yang saya tekuni sampai sekarang.',
-    },
-    // Hapus tanda // jika ingin menampilkan jenjang sebelumnya
-    // { degree: 'MTs', institution: 'MTs Nurul Khairat', period: '2006 – 2009' },
-    // { degree: 'MI', institution: 'MI Sullamun Najah', period: '2000 – 2006' },
   ],
 
   // ---------- KEAHLIAN ----------
