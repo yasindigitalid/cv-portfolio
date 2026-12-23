@@ -46,7 +46,7 @@ export default function Experience() {
   });
 
   return (
-    <Section id="experience" tinted>
+    <Section id="experience">
       <div ref={listRef} className="relative ml-1.5">
         <div aria-hidden="true" className="absolute inset-y-0 left-0 w-px bg-muted/40" />
         {/* Garis waktu yang tergambar mengikuti scroll */}

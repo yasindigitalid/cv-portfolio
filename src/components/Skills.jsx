@@ -16,7 +16,7 @@ const chip = {
 
 export default function Skills() {
   return (
-    <Section id="skills" tinted>
+    <Section id="skills">
       <div className="space-y-10">
         {cvData.skills.map(({ group, items }) => (
           <div key={group}>
