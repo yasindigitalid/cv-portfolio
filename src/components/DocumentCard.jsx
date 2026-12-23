@@ -1,43 +1,26 @@
-import { cvData } from '../data/cvData.js';
-import Icon from './Icon.jsx';
+import ViewOnlyImage from './ViewOnlyImage.jsx';
 
-const { ui } = cvData;
-
-const cardClass = 'group block w-full text-left';
-const frameClass =
-  'grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-white text-brand';
-
-// PDF dibuka di tab baru, gambar dibuka sebagai pratinjau.
-export default function DocumentCard({ title, url, isPdf, onPreview }) {
-  const caption = (
-    <span className="mt-3 block break-words font-medium decoration-2 underline-offset-4 group-hover:underline">{title}</span>
-  );
-
-  if (isPdf) {
-    return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={cardClass}>
-        <span className={frameClass}>
-          <span className="flex flex-col items-center gap-2">
-            <Icon name="document" className="h-10 w-10" />
-            <span className="text-sm font-medium">{ui.openPdf}</span>
-          </span>
-        </span>
-        {caption}
-      </a>
-    );
-  }
-
+export default function DocumentCard({ title, note, hideTitle, url, onPreview }) {
   return (
-    <button type="button" onClick={onPreview} className={cardClass}>
-      <span className={frameClass}>
-        <img
+    <button type="button" onClick={onPreview} className="group block w-full text-left">
+      <span className="grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-white">
+        <ViewOnlyImage
           src={url}
           alt=""
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
       </span>
-      {caption}
+      <span
+        className={
+          hideTitle
+            ? 'sr-only'
+            : 'mt-3 block break-words font-medium'
+        }
+      >
+        {title}
+      </span>
+      {note && <span className="mt-0.5 block text-sm text-muted">{note}</span>}
     </button>
   );
 }

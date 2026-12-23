@@ -1,12 +1,13 @@
 import { cvData } from './cvData.js';
 
-// Semua file di src/assets/documents/ terbaca otomatis, tanpa mengubah kode.
+// PDF sengaja tidak didukung karena browser selalu menyediakan tombol unduhnya.
+// Semua gambar di src/assets/documents/ terbaca otomatis, tanpa mengubah kode.
 const files = import.meta.glob(
-  '../assets/documents/*/*.{pdf,jpg,jpeg,png,webp,PDF,JPG,JPEG,PNG,WEBP}',
+  '../assets/documents/*/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
   { eager: true, query: '?url&no-inline', import: 'default' },
 );
 
-// "01-surat_kerja.pdf" menjadi "surat kerja"
+// "01-surat_kerja.jpg" menjadi "surat kerja"
 const toTitle = (fileName) =>
   fileName
     .replace(/\.[^.]+$/, '')
@@ -21,7 +22,6 @@ const allDocuments = Object.entries(files).map(([path, url]) => {
     fileName,
     url,
     title: toTitle(fileName) || fileName,
-    isPdf: /\.pdf$/i.test(fileName),
   };
 });
 
@@ -35,6 +35,12 @@ export const documentGroups = cvData.documents
       .filter(({ folder }) => folder === group.folder)
       .sort((a, b) =>
         a.fileName.localeCompare(b.fileName, 'id', { numeric: true }),
+      )
+      // Tanpa judul: nama file diganti nomor urut untuk pratinjau & pembaca layar
+      .map((item, index) =>
+        group.hideTitles
+          ? { ...item, title: `${group.title} ${index + 1}`, hideTitle: true }
+          : { ...item, note: group.notes?.[item.title] },
       ),
   }))
   .filter(({ items }) => canUpload || items.length > 0);

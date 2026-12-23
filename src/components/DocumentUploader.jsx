@@ -44,7 +44,7 @@ export default function DocumentUploader({ folder, label }) {
         <input
           type="file"
           multiple
-          accept=".pdf,.jpg,.jpeg,.png,.webp"
+          accept=".jpg,.jpeg,.png,.webp"
           aria-label={`${uploader.button}: ${label}`}
           disabled={status.busy}
           onChange={handleChange}

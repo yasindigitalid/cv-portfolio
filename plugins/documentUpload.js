@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const MAX_BYTES = 20 * 1024 * 1024;
-const ALLOWED = ['.pdf', '.jpg', '.jpeg', '.png', '.webp'];
+const ALLOWED = ['.jpg', '.jpeg', '.png', '.webp'];
 const LOOPBACK = ['127.0.0.1', '::1', '::ffff:127.0.0.1'];
 
 // Nama file aman: huruf, angka, spasi, titik, dan tanda hubung saja
@@ -15,7 +15,7 @@ const cleanName = (name) =>
     .slice(0, 80)
     .trim();
 
-// Tidak menimpa file lama: "Surat.pdf" menjadi "Surat 2.pdf"
+// Tidak menimpa file lama: "Surat.jpg" menjadi "Surat 2.jpg"
 async function saveWithoutOverwrite(dir, base, ext, data) {
   for (let copy = 1; ; copy += 1) {
     const file = `${base}${copy > 1 ? ` ${copy}` : ''}${ext}`;
@@ -67,7 +67,7 @@ export default function documentUpload() {
           const name = cleanName(params.get('name') ?? '');
           const ext = path.extname(name).toLowerCase();
           if (!ALLOWED.includes(ext)) {
-            return reply(400, { error: 'Pakai file PDF, JPG, PNG, atau WebP.' });
+            return reply(400, { error: 'Pakai gambar JPG, PNG, atau WebP. Ubah PDF menjadi gambar dulu.' });
           }
 
           const chunks = [];

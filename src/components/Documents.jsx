@@ -34,7 +34,9 @@ export default function Documents() {
     <section
       id="documents"
       aria-label={label}
-      className={`grid ${isSplit ? 'lg:grid-cols-2' : ''}`}
+      // Hanya untuk dilihat: tanpa menu klik kanan dan tidak ikut tercetak
+      onContextMenu={(event) => event.preventDefault()}
+      className={`grid print:hidden ${isSplit ? 'lg:grid-cols-2' : ''}`}
     >
       {documentGroups.map(({ folder, title, items }) => {
         const order = cvData.documents.findIndex((group) => group.folder === folder);

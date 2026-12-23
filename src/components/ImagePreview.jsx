@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { cvData } from '../data/cvData.js';
 import Icon from './Icon.jsx';
+import ViewOnlyImage from './ViewOnlyImage.jsx';
 
 // <dialog> bawaan browser: fokus dan tombol Esc sudah ditangani.
 export default function ImagePreview({ title, url, onClose }) {
@@ -34,7 +35,7 @@ export default function ImagePreview({ title, url, onClose }) {
           <Icon name="close" />
         </button>
       </div>
-      <img src={url} alt={title} className="block w-full" />
+      <ViewOnlyImage src={url} alt={title} className="block w-full" />
     </dialog>
   );
 }

@@ -156,13 +156,25 @@ export const cvData = {
   // File tidak ditulis di sini. Unggah lewat tombol di section Documents saat
   // `npm run dev`, atau taruh langsung di src/assets/documents/<folder>/.
   // Nama file menjadi judul. Kelompok yang kosong tidak tampil bagi pengunjung.
+  // `hideTitles: true` menghilangkan tulisan di bawah gambar.
+  // `notes` menambah keterangan kecil di bawah judul yang sama persis.
   documents: [
-    { folder: 'surat-kerja', title: 'Surat pengalaman kerja' },
-    { folder: 'portofolio', title: 'Portofolio' },
+    { folder: 'surat-kerja', title: 'Surat pengalaman kerja', hideTitles: true },
+    {
+      folder: 'portofolio',
+      title: 'Portofolio',
+      notes: {
+        'alatbortanah.com': 'Web development',
+        'pompabw.com': 'Web development',
+        'waterleveldipmeter.com': 'Web development',
+        'rentalgeo.com': 'Web development',
+        'alatsondir.com': 'Web development',
+      },
+    },
   ],
   uploader: {
     button: 'Unggah file',
-    hint: 'PDF, JPG, PNG, atau WebP, maksimal 20 MB. Nama file akan menjadi judul. Tombol ini hanya terlihat di komputer Anda.',
+    hint: 'JPG, PNG, atau WebP, maksimal 20 MB. PDF perlu diubah menjadi gambar dulu. Nama file akan menjadi judul. Tombol ini hanya terlihat di komputer Anda.',
     saving: 'Menyimpan…',
     saved: 'File tersimpan.',
   },
@@ -207,7 +219,6 @@ export const cvData = {
     contactMe: 'Contact Me',
     live: 'Live',
     github: 'GitHub',
-    openPdf: 'Buka PDF',
     closePreview: 'Tutup pratinjau',
     skipToContent: 'Langsung ke konten',
     mainNav: 'Navigasi utama',

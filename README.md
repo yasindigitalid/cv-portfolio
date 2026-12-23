@@ -38,9 +38,13 @@ Pilih warna 1 yang gelap (teks di atasnya putih) dan warna 2 yang terang (teks d
 2. File tersimpan di `src/assets/documents/surat-kerja/` atau `portofolio/`.
    Menaruh file langsung di folder itu juga bisa.
 3. Nama file menjadi judul. Awali dengan angka untuk mengatur urutan,
-   mis. `01-Surat PT Dinamika.pdf`; angkanya tidak ditampilkan.
+   mis. `01-Surat PT Dinamika.jpg`; angkanya tidak ditampilkan.
 4. Untuk menghapus, hapus filenya dari folder tersebut.
 5. Commit dan `git push` agar pengunjung melihatnya.
+
+Format yang diterima: JPG, PNG, dan WebP. PDF perlu diubah menjadi gambar dulu
+karena browser selalu menyediakan tombol unduh untuk PDF. Pengunjung hanya bisa
+melihat, tetapi tangkapan layar tetap tidak bisa dicegah.
 
 Tombol unggah hanya ada saat `npm run dev`. Tutupi NIK, alamat, dan data
 sensitif lain sebelum mengunggah.
