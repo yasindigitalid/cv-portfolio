@@ -5,7 +5,7 @@ import hyphenate from '../utils/hyphenate.js';
 import publicUrl from '../utils/publicUrl.js';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import TiltPhoto from './TiltPhoto.jsx';
+import SmartImage from './SmartImage.jsx';
 
 const { profile, ui } = cvData;
 const easing = [0.22, 1, 0.36, 1];
@@ -45,8 +45,8 @@ export default function Hero() {
       </div>
 
       <div className="container-page relative grid items-center gap-10 pb-20 pt-32 lg:min-h-[min(100svh,54rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16 lg:pb-24 lg:pt-32">
-        <Reveal className="lg:order-last" delay={0.1}>
-          <TiltPhoto
+        <div className="lg:order-last">
+          <SmartImage
             src={profile.photo}
             alt={profile.photoAlt}
             width="800"
@@ -54,7 +54,7 @@ export default function Hero() {
             fetchPriority="high"
             className="h-52 w-52 rounded-3xl ring-8 ring-base sm:h-64 sm:w-64 lg:aspect-[4/5] lg:h-auto lg:w-full"
           />
-        </Reveal>
+        </div>
 
         <div>
           <h1 className="text-[clamp(2.75rem,6.5vw,5rem)] font-extrabold leading-[1.02] tracking-tight">
