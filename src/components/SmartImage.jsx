@@ -2,11 +2,12 @@ import { useState } from 'react';
 import publicUrl from '../utils/publicUrl.js';
 
 // Menampilkan inisial jika file gambar belum ada atau salah path.
-export default function SmartImage({ src, alt, className = '', ...rest }) {
+// `name` dipakai untuk inisial; tanpa itu diambil dari teks alt.
+export default function SmartImage({ src, alt, name = alt, className = '', ...rest }) {
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
-    const initials = alt
+    const initials = name
       .split(' ')
       .slice(0, 2)
       .map((word) => word[0])
@@ -14,7 +15,7 @@ export default function SmartImage({ src, alt, className = '', ...rest }) {
     return (
       <div
         role="img"
-        aria-label={alt}
+        aria-label={name}
         className={`grid place-items-center bg-line font-heading text-4xl text-muted ${className}`}
       >
         {initials}

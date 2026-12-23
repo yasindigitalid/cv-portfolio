@@ -50,6 +50,7 @@ export default function Hero() {
           <SmartImage
             src={profile.photo}
             alt={profile.photoAlt}
+            name={profile.name}
             width="800"
             height="1000"
             fetchPriority="high"
