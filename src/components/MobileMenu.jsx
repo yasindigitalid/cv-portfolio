@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 const easing = [0.22, 1, 0.36, 1];
 
 // Panel menu yang naik dari bawah, untuk HP dan tablet.
-export default function MobileMenu({ id, isOpen, sections, onClose }) {
+export default function MobileMenu({ id, isOpen, sections, active, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -58,7 +58,8 @@ export default function MobileMenu({ id, isOpen, sections, onClose }) {
                 <a
                   href={`#${sectionId}`}
                   onClick={onClose}
-                  className="flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl bg-surface text-sm font-medium transition-colors duration-300 hover:text-accent focus-visible:outline-offset-0 active:bg-line"
+                  aria-current={active === sectionId ? 'true' : undefined}
+                  className="flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-transparent bg-surface aria-[current]:border-accent text-sm font-medium transition-colors duration-300 hover:text-accent focus-visible:outline-offset-0 active:bg-line"
                 >
                   <Icon name={icon} className="h-6 w-6 text-accent" />
                   {label}

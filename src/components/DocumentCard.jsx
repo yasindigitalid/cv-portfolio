@@ -34,7 +34,7 @@ export default function DocumentCard({ title, url, isPdf, onPreview }) {
           src={url}
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
       </span>
       {caption}

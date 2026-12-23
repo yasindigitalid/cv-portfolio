@@ -1,30 +1,52 @@
+import { Fragment, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
 import hyphenate from '../utils/hyphenate.js';
 import publicUrl from '../utils/publicUrl.js';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
-import SmartImage from './SmartImage.jsx';
+import TiltPhoto from './TiltPhoto.jsx';
 
 const { profile, ui } = cvData;
+const easing = [0.22, 1, 0.36, 1];
 
 const buttonBase =
   'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-medium transition duration-300';
 
 export default function Hero() {
+  const ref = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const shift = reduceMotion ? 0 : 1;
+  const leftY = useTransform(scrollYProgress, [0, 1], [0, 140 * shift]);
+  const rightY = useTransform(scrollYProgress, [0, 1], [0, -140 * shift]);
+
   return (
-    <section id="top" className="relative overflow-hidden">
-      {/* Dua bidang warna di belakang foto, mulai dari bawah navbar */}
+    <section id="top" ref={ref} className="relative overflow-hidden">
+      {/* Dua bidang warna: tumbuh saat dibuka, bergeser berlawanan saat scroll */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-[4.5rem] flex h-44 sm:h-52 lg:bottom-0 lg:left-auto lg:h-auto lg:w-[32%]"
       >
-        <div className="flex-1 bg-brand" />
-        <div className="flex-1 bg-brand-bright" />
+        <motion.div
+          style={{ y: leftY }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.6, ease: easing }}
+          className="flex-1 origin-top bg-brand"
+        />
+        <motion.div
+          style={{ y: rightY }}
+          initial={{ scaleY: 0 }}
+          animate={{ scaleY: 1 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: easing }}
+          className="flex-1 origin-bottom bg-brand-bright"
+        />
       </div>
 
       <div className="container-page relative grid items-center gap-10 pb-20 pt-32 lg:min-h-[min(100svh,54rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16 lg:pb-24 lg:pt-32">
         <Reveal className="lg:order-last" delay={0.1}>
-          <SmartImage
+          <TiltPhoto
             src={profile.photo}
             alt={profile.photoAlt}
             width="800"
@@ -34,32 +56,56 @@ export default function Hero() {
           />
         </Reveal>
 
-        <Reveal>
+        <div>
           <h1 className="text-[clamp(2.75rem,6.5vw,5rem)] font-extrabold leading-[1.02] tracking-tight">
-            {profile.name}
+            {profile.name.split(' ').map((word, index) => (
+              <Fragment key={word}>
+                <span className="inline-block overflow-hidden pb-[0.12em] align-top">
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 + index * 0.1, ease: easing }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>{' '}
+              </Fragment>
+            ))}
           </h1>
-          <p className="mt-6 inline-block border-b-4 border-accent pb-1.5 text-xl font-medium sm:text-2xl">
-            {profile.title}
-          </p>
-          <p className="prose-text mt-6 max-w-lg text-lg text-muted">{hyphenate(profile.tagline)}</p>
+          <Reveal delay={0.35}>
+            <p className="relative mt-5 inline-block pb-2.5 text-xl font-medium sm:text-2xl">
+              {profile.title}
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.6, delay: 0.6, ease: easing }}
+                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-accent"
+              />
+            </p>
+            <p className="prose-text mt-6 max-w-lg text-lg text-muted">
+              {hyphenate(profile.tagline)}
+            </p>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={publicUrl(profile.cvFile)}
-              download
-              className={`${buttonBase} bg-brand text-white hover:bg-brand-bright`}
-            >
-              <Icon name="download" />
-              {ui.downloadCv}
-            </a>
-            <a
-              href="#contact"
-              className={`${buttonBase} border border-ink/30 hover:border-accent hover:text-accent`}
-            >
-              {ui.contactMe}
-            </a>
-          </div>
-        </Reveal>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={publicUrl(profile.cvFile)}
+                download
+                className={`${buttonBase} bg-brand text-white hover:bg-brand-bright`}
+              >
+                <Icon name="download" />
+                {ui.downloadCv}
+              </a>
+              <a
+                href="#contact"
+                className={`${buttonBase} border border-ink/30 hover:border-accent hover:text-accent`}
+              >
+                {ui.contactMe}
+              </a>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

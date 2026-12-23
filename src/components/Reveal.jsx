@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion';
 
+const elements = { div: motion.div, li: motion.li };
+
 // Fade-in + slide-up satu kali saat elemen masuk layar.
-export default function Reveal({ children, className, delay = 0 }) {
+export default function Reveal({ as = 'div', children, className, delay = 0 }) {
+  const Element = elements[as];
   return (
-    <motion.div
+    <Element
       className={className}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -11,6 +14,6 @@ export default function Reveal({ children, className, delay = 0 }) {
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </Element>
   );
 }

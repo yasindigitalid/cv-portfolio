@@ -1,5 +1,5 @@
 import { cvData } from '../data/cvData.js';
-import Reveal from './Reveal.jsx';
+import SectionHeading from './SectionHeading.jsx';
 
 /**
  * Kerangka semua section: judul di kolom kiri, isi di kolom kanan.
@@ -20,14 +20,9 @@ export default function Section({ id, stacked = false, tinted = false, children 
           stacked ? '' : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16'
         }`}
       >
-        <Reveal>
-          <h2
-            id={headingId}
-            className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
-          >
-            {label}
-          </h2>
-        </Reveal>
+        <SectionHeading id={headingId} className="self-start text-3xl sm:text-4xl">
+          {label}
+        </SectionHeading>
         <div className="min-w-0">{children}</div>
       </div>
     </section>

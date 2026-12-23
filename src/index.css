@@ -70,3 +70,12 @@
     hyphens: manual;
   }
 }
+
+/* Saat dicetak, tampilkan semua isi walau animasinya belum berjalan */
+@media print {
+  main [style*='opacity'],
+  main [style*='transform'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

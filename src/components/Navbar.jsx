@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
 import { documentGroups } from '../data/documents.js';
+import useActiveSection from '../hooks/useActiveSection.js';
+import BackToTop from './BackToTop.jsx';
 import Icon from './Icon.jsx';
 import MobileMenu from './MobileMenu.jsx';
+import ScrollProgress from './ScrollProgress.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 const { profile, ui } = cvData;
@@ -13,7 +17,10 @@ const sections = cvData.sections.filter(
   ({ id }) => sectionData[id]?.length !== 0,
 );
 
+const sectionIds = sections.map(({ id }) => id);
+
 export default function Navbar() {
+  const active = useActiveSection(sectionIds);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -26,6 +33,8 @@ export default function Navbar() {
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
   const isSolid = isScrolled || isOpen;
+  // Tidak tampil di About dan Contact supaya tidak menutupi kontak dan form
+  const showBackToTop = !isOpen && ![null, 'about', 'contact'].includes(active);
 
   return (
     <>
@@ -50,9 +59,20 @@ export default function Navbar() {
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="py-2 text-[0.9375rem] font-medium text-ink transition-colors duration-300 hover:text-accent"
+                      aria-current={active === id ? 'true' : undefined}
+                      className={`relative py-2 text-[0.9375rem] font-medium transition-colors duration-300 hover:text-accent ${
+                        active === id ? 'text-accent' : 'text-ink'
+                      }`}
                     >
                       {label}
+                      {active === id && (
+                        <motion.span
+                          aria-hidden="true"
+                          layoutId="nav-indicator"
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="absolute inset-x-0 bottom-0 h-0.5 bg-accent"
+                        />
+                      )}
                     </a>
                   </li>
                 ))}
@@ -73,13 +93,16 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+        <ScrollProgress />
       </header>
       <MobileMenu
         id="mobile-menu"
         isOpen={isOpen}
         sections={sections}
+        active={active}
         onClose={closeMenu}
       />
+      <BackToTop visible={showBackToTop} />
     </>
   );
 }

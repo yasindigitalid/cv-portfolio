@@ -1,4 +1,5 @@
 import { cvData } from '../data/cvData.js';
+import CopyButton from './CopyButton.jsx';
 import Icon from './Icon.jsx';
 
 const isExternal = (href) => href.startsWith('http');
@@ -11,7 +12,10 @@ export default function ContactList() {
         <div key={label} className="flex gap-3">
           <Icon name={icon} className="mt-1 h-5 w-5 text-accent" />
           <div className="min-w-0">
-            <dt className="text-sm text-muted">{label}</dt>
+            <dt className="flex items-center gap-3 text-sm text-muted">
+              {label}
+              {/^(mailto|tel):/.test(href) && <CopyButton value={value} label={label} />}
+            </dt>
             <dd className="break-words text-[0.9375rem] font-medium sm:text-[1rem]">
               {href ? (
                 <a
