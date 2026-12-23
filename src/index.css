@@ -37,7 +37,15 @@
     scroll-padding-top: 4.5rem;
   }
 
+  /* Halaman hanya bergerak naik-turun, tidak bisa tergeser ke samping */
+  html,
   body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    touch-action: pan-y pinch-zoom;
     @apply bg-base font-body leading-relaxed text-ink antialiased;
   }
 

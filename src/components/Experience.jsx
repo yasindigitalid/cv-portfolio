@@ -1,17 +1,19 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
+import useCalmMotion from '../hooks/useCalmMotion.js';
 import hyphenate from '../utils/hyphenate.js';
 import Reveal from './Reveal.jsx';
 import Section from './Section.jsx';
 
 function ExperienceItem({ position, company, period, current, points }) {
+  const calm = useCalmMotion();
   return (
     <li className="relative pb-14 pl-8 last:pb-0 sm:pl-10">
       {/* Titik membesar saat garis sampai. Titik terisi = pekerjaan saat ini */}
       <motion.span
         aria-hidden="true"
-        initial={{ scale: 0.4 }}
+        initial={{ scale: calm ? 1 : 0.4 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, margin: '0px 0px -35% 0px' }}
         transition={{ type: 'spring', stiffness: 320, damping: 14 }}

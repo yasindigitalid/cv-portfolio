@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
+import useCalmMotion from '../hooks/useCalmMotion.js';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
 import Section from './Section.jsx';
 
 const list = { visible: { transition: { staggerChildren: 0.07 } } };
 const chip = {
-  hidden: { opacity: 0, scale: 0.7 },
+  hidden: (calm) => ({ opacity: 0, scale: calm ? 1 : 0.7 }),
   visible: {
     opacity: 1,
     scale: 1,
@@ -15,6 +16,7 @@ const chip = {
 };
 
 export default function Skills() {
+  const calm = useCalmMotion();
   return (
     <Section id="skills" tinted>
       <div className="space-y-10">
@@ -34,6 +36,7 @@ export default function Skills() {
                 <motion.li
                   key={name}
                   variants={chip}
+                  custom={calm}
                   className="group flex items-center gap-2.5 rounded-full border border-line bg-base px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-brand-bright hover:bg-brand-bright hover:text-brand"
                 >
                   {icon && (

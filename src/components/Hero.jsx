@@ -1,6 +1,7 @@
 import { Fragment, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { cvData } from '../data/cvData.js';
+import useCalmMotion from '../hooks/useCalmMotion.js';
 import hyphenate from '../utils/hyphenate.js';
 import publicUrl from '../utils/publicUrl.js';
 import Icon from './Icon.jsx';
@@ -15,9 +16,9 @@ const buttonBase =
 
 export default function Hero() {
   const ref = useRef(null);
-  const reduceMotion = useReducedMotion();
+  const calm = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const shift = reduceMotion ? 0 : 1;
+  const shift = calm ? 0 : 1;
   const leftY = useTransform(scrollYProgress, [0, 1], [0, 140 * shift]);
   const rightY = useTransform(scrollYProgress, [0, 1], [0, -140 * shift]);
 
