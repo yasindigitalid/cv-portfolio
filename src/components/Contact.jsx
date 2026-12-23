@@ -54,7 +54,7 @@ export default function Contact() {
           </div>
         </Reveal>
       </ColorPanel>
-      <ColorPanel colorClass="origin-right bg-brand-bright" className="lg:mr-auto lg:pl-16">
+      <ColorPanel colorClass="origin-right bg-brand-bright" className="text-brand lg:mr-auto lg:pl-16">
         <Reveal delay={0.3}>
           <ContactForm />
         </Reveal>

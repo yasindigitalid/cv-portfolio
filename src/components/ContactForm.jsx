@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 const { contactForm } = cvData;
 
 const fieldClass =
-  'mt-2 block w-full rounded-lg border border-white/70 bg-transparent px-4 py-3 text-white transition-colors duration-300 hover:border-white focus:border-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white';
+  'mt-2 block w-full rounded-lg border border-brand/70 bg-transparent px-4 py-3 text-brand transition-colors duration-300 hover:border-brand focus:border-brand focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-brand';
 
 function Field({ label, as: Control = 'input', ...props }) {
   return (
@@ -50,7 +50,7 @@ export default function ContactForm() {
       <Field label={contactForm.messageLabel} name="message" as="textarea" rows={5} />
       <button
         type="submit"
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-white px-6 font-medium text-brand transition-colors duration-300 hover:bg-white/90 focus-visible:outline-white sm:w-auto"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-brand px-6 font-medium text-white transition-colors duration-300 hover:bg-brand/85 focus-visible:outline-brand sm:w-auto"
       >
         <Icon name="send" />
         {contactForm.submitLabel}

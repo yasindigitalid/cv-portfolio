@@ -81,7 +81,7 @@ export default function Hero() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.6, delay: 0.6, ease: easing }}
-                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-accent"
+                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-brand-bright"
               />
             </p>
             <p className="prose-text mt-6 max-w-lg text-lg text-muted">
@@ -92,14 +92,14 @@ export default function Hero() {
               <a
                 href={publicUrl(profile.cvFile)}
                 download
-                className={`${buttonBase} bg-brand text-white hover:bg-brand-bright`}
+                className={`${buttonBase} bg-brand-bright text-brand hover:bg-brand hover:text-white`}
               >
                 <Icon name="download" />
                 {ui.downloadCv}
               </a>
               <a
                 href="#contact"
-                className={`${buttonBase} border border-ink/30 hover:border-accent hover:text-accent`}
+                className={`${buttonBase} border border-ink/30 hover:border-brand hover:bg-brand hover:text-white`}
               >
                 {ui.contactMe}
               </a>

@@ -34,12 +34,12 @@ export default function Skills() {
                 <motion.li
                   key={name}
                   variants={chip}
-                  className="group flex items-center gap-2.5 rounded-full border border-line bg-base px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-white"
+                  className="group flex items-center gap-2.5 rounded-full border border-line bg-base px-4 py-2 text-[0.9375rem] font-medium transition-colors duration-300 hover:border-brand-bright hover:bg-brand-bright hover:text-brand"
                 >
                   {icon && (
                     <Icon
                       name={icon}
-                      className="h-4 w-4 text-accent transition-colors duration-300 group-hover:text-white"
+                      className="h-4 w-4 text-accent transition-colors duration-300 group-hover:text-brand"
                     />
                   )}
                   {name}

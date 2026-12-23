@@ -4,30 +4,30 @@
 
 /* Format warna: angka R G B dipisah spasi, tanpa koma. */
 :root {
-  /* GANTI: warna utama 1, biru tua (tombol, sisi kiri Contact). #015172 */
-  --color-brand: 1 81 114;
-  /* GANTI: warna utama 2, biru terang (aksen, sisi kanan Contact). #00799E */
-  --color-brand-bright: 0 121 158;
-  /* Aksen untuk teks, ikon, dan garis */
-  --color-accent: var(--color-brand-bright);
+  /* GANTI: warna utama 1, gelap (sisi kiri Contact, teks di atas kuning). #222129 */
+  --color-brand: 34 33 41;
+  /* GANTI: warna utama 2, kuning (tombol, garis, sisi kanan Contact). #FECB00 */
+  --color-brand-bright: 254 203 0;
+  /* Aksen untuk teks dan ikon. Gelap di mode terang karena kuning di atas
+     putih tidak terbaca; kuning di mode gelap. */
+  --color-accent: var(--color-brand);
 
   --color-base: 255 255 255;
-  --color-surface: 245 249 250;
-  --color-ink: 20 36 44;
-  --color-muted: 78 94 102;
-  --color-line: 214 225 230;
+  --color-surface: 246 246 248;
+  --color-ink: 34 33 41;
+  --color-muted: 91 90 102;
+  --color-line: 219 219 225;
   color-scheme: light;
 }
 
 .dark {
-  /* GANTI: versi lebih terang dari warna 2, untuk mode gelap. #64C3DF */
-  --color-accent: 100 195 223;
+  --color-accent: var(--color-brand-bright);
 
-  --color-base: 15 24 29;
-  --color-surface: 22 34 40;
-  --color-ink: 233 240 243;
-  --color-muted: 160 176 184;
-  --color-line: 44 60 68;
+  --color-base: 24 23 30;
+  --color-surface: 34 33 41;
+  --color-ink: 242 242 245;
+  --color-muted: 178 177 188;
+  --color-line: 64 63 75;
   color-scheme: dark;
 }
 

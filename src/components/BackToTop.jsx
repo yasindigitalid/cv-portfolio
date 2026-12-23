@@ -13,7 +13,7 @@ export default function BackToTop({ visible }) {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.6 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-brand text-white ring-2 ring-base transition-colors duration-300 hover:bg-brand-bright print:hidden"
+          className="fixed bottom-5 right-5 z-30 grid h-12 w-12 place-items-center rounded-full bg-brand-bright text-brand ring-2 ring-base transition-colors duration-300 hover:bg-brand hover:text-white print:hidden"
         >
           <Icon name="up" />
         </motion.a>

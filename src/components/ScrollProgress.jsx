@@ -7,7 +7,7 @@ export default function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: scrollYProgress }}
-      className="absolute inset-x-0 -bottom-px h-[3px] origin-left bg-accent"
+      className="absolute inset-x-0 -bottom-px h-[3px] origin-left bg-brand-bright"
     />
   );
 }

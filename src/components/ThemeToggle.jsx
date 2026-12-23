@@ -26,7 +26,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? ui.lightMode : ui.darkMode}
-      className="grid h-11 w-11 place-items-center rounded-full text-ink transition-colors duration-300 hover:text-accent"
+      className="grid h-11 w-11 place-items-center rounded-full text-ink transition-colors duration-300 hover:bg-brand-bright hover:text-brand"
     >
       <Icon name={isDark ? 'sun' : 'moon'} />
     </button>

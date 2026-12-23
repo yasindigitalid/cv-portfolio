@@ -29,7 +29,7 @@ export default function ImagePreview({ title, url, onClose }) {
           type="button"
           onClick={() => dialogRef.current.close()}
           aria-label={cvData.ui.closePreview}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:text-accent focus-visible:outline-offset-0"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-brand-bright hover:text-brand focus-visible:outline-offset-0"
         >
           <Icon name="close" />
         </button>

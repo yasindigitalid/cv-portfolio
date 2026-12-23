@@ -25,12 +25,12 @@ Setiap `git push` ke `main` memperbarui website lewat
 | PDF CV | Timpa `public/cv.pdf` |
 | Gambar proyek | Timpa `public/images/project-1.jpg` dst. (rasio 16:10) |
 | Semua teks & data | `src/data/cvData.js`, cari komentar `GANTI` |
-| Dua warna utama | `src/index.css`, cari komentar `GANTI` (baris 8, 10, dan 24) |
+| Dua warna utama | `src/index.css`, cari komentar `GANTI` |
 | Font | `index.html` (link Google Fonts) dan `fontFamily` di `tailwind.config.js` |
 | Judul & deskripsi untuk Google | `index.html`, bagian `<title>` dan `description` |
 
-Format warna adalah angka RGB dipisah spasi, mis. `#015172` ditulis `1 81 114`.
-Teks di atas kedua warna utama selalu putih, jadi pilih warna yang cukup gelap.
+Format warna adalah angka RGB dipisah spasi, mis. `#FECB00` ditulis `254 203 0`.
+Pilih warna 1 yang gelap (teks di atasnya putih) dan warna 2 yang terang (teks di atasnya memakai warna 1).
 
 ## Surat pengalaman kerja dan portofolio
 

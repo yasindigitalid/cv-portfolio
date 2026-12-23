@@ -5,7 +5,7 @@ const { ui } = cvData;
 
 const cardClass = 'group block w-full text-left';
 const frameClass =
-  'grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-300 group-hover:border-accent';
+  'grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-300 group-hover:border-brand-bright';
 
 // PDF dibuka di tab baru, gambar dibuka sebagai pratinjau.
 export default function DocumentCard({ title, url, isPdf, onPreview }) {

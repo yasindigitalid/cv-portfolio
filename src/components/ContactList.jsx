@@ -24,7 +24,7 @@ export default function ContactList() {
                     target: '_blank',
                     rel: 'noopener noreferrer',
                   })}
-                  className="underline decoration-line decoration-2 underline-offset-4 transition-colors duration-300 hover:decoration-accent"
+                  className="underline decoration-line decoration-2 underline-offset-4 transition-colors duration-300 hover:decoration-brand-bright"
                 >
                   {value}
                 </a>

@@ -59,7 +59,7 @@ export default function MobileMenu({ id, isOpen, sections, active, onClose }) {
                   href={`#${sectionId}`}
                   onClick={onClose}
                   aria-current={active === sectionId ? 'true' : undefined}
-                  className="flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-transparent bg-surface aria-[current]:border-accent text-sm font-medium transition-colors duration-300 hover:text-accent focus-visible:outline-offset-0 active:bg-line"
+                  className="flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-xl border-2 border-transparent bg-surface aria-[current]:border-brand-bright text-sm font-medium transition-colors duration-300 hover:border-brand-bright focus-visible:outline-offset-0 active:bg-line"
                 >
                   <Icon name={icon} className="h-6 w-6 text-accent" />
                   {label}

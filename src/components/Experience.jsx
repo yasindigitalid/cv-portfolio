@@ -15,8 +15,8 @@ function ExperienceItem({ position, company, period, current, points }) {
         whileInView={{ scale: 1 }}
         viewport={{ once: true, margin: '0px 0px -35% 0px' }}
         transition={{ type: 'spring', stiffness: 320, damping: 14 }}
-        className={`absolute -left-[6.5px] top-2 h-[13px] w-[13px] rounded-full border-2 border-accent ${
-          current ? 'bg-accent' : 'bg-surface'
+        className={`absolute -left-[6.5px] top-2 h-[13px] w-[13px] rounded-full border-2 border-brand-bright ${
+          current ? 'bg-brand-bright' : 'bg-surface'
         }`}
       />
       <Reveal>
@@ -26,7 +26,7 @@ function ExperienceItem({ position, company, period, current, points }) {
         </div>
         <p className="mt-1 font-medium text-accent">{company}</p>
       </Reveal>
-      <ul className="prose-text mt-4 max-w-2xl list-disc space-y-2 pl-5 text-muted marker:text-accent">
+      <ul className="prose-text mt-4 max-w-2xl list-disc space-y-2 pl-5 text-muted marker:text-brand-bright">
         {points.map((point, index) => (
           <Reveal as="li" key={point} delay={0.1 + index * 0.1}>
             {hyphenate(point)}
@@ -53,7 +53,7 @@ export default function Experience() {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: reduceMotion ? 1 : scrollYProgress }}
-          className="absolute inset-y-0 -left-px w-[3px] origin-top bg-accent"
+          className="absolute inset-y-0 -left-px w-[3px] origin-top bg-brand-bright"
         />
         <ol>
           {cvData.experience.map((item) => (

@@ -60,7 +60,7 @@ export default function Navbar() {
                     <a
                       href={`#${id}`}
                       aria-current={active === id ? 'true' : undefined}
-                      className={`relative py-2 text-[0.9375rem] font-medium transition-colors duration-300 hover:text-accent ${
+                      className={`relative py-2 text-[0.9375rem] font-medium underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-300 hover:decoration-brand-bright ${
                         active === id ? 'text-accent' : 'text-ink'
                       }`}
                     >
@@ -70,7 +70,7 @@ export default function Navbar() {
                           aria-hidden="true"
                           layoutId="nav-indicator"
                           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                          className="absolute inset-x-0 bottom-0 h-0.5 bg-accent"
+                          className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-bright"
                         />
                       )}
                     </a>
