@@ -78,6 +78,24 @@
     @apply text-brand;
   }
 
+  /* Panel menu HP: kebalikan dari mode halaman supaya menonjol */
+  .tone-inverse {
+    --color-accent: var(--color-brand-bright);
+    --color-base: var(--color-brand);
+    --color-surface: 51 50 61;
+    --color-ink: 255 255 255;
+    --color-line: 72 71 84;
+    color: rgb(var(--color-ink));
+  }
+
+  .dark .tone-inverse {
+    --color-accent: var(--color-brand);
+    --color-base: 255 255 255;
+    --color-surface: 240 240 243;
+    --color-ink: var(--color-brand);
+    --color-line: 219 219 225;
+  }
+
   /* Teks paragraf rata kiri-kanan di semua ukuran layar.
      Titik penggal kata disisipkan oleh src/utils/hyphenate.js. */
   .prose-text {

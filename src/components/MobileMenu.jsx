@@ -50,7 +50,7 @@ export default function MobileMenu({ id, isOpen, sections, active, onClose }) {
           animate={{ y: 0 }}
           exit={{ y: '100%' }}
           transition={{ duration: 0.4, ease: easing }}
-          className="fixed inset-x-0 bottom-0 z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-t-3xl bg-base px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 lg:hidden"
+          className="tone-inverse fixed inset-x-0 bottom-0 z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-t-3xl bg-base px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 lg:hidden"
         >
           <ul className="mx-auto grid max-w-xl grid-cols-3 gap-2.5">
             {sections.map(({ id: sectionId, label, icon }) => (

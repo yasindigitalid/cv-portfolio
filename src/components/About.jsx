@@ -1,7 +1,5 @@
 import { cvData } from '../data/cvData.js';
 import hyphenate from '../utils/hyphenate.js';
-import ContactList from './ContactList.jsx';
-import Reveal from './Reveal.jsx';
 import ScrollText from './ScrollText.jsx';
 import Section from './Section.jsx';
 
@@ -13,9 +11,6 @@ export default function About() {
           <ScrollText key={paragraph} text={hyphenate(paragraph)} />
         ))}
       </div>
-      <Reveal className="mt-10 border-t border-line pt-10">
-        <ContactList />
-      </Reveal>
     </Section>
   );
 }

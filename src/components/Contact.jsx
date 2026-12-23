@@ -1,5 +1,6 @@
 import { cvData } from '../data/cvData.js';
 import hyphenate from '../utils/hyphenate.js';
+import ContactList from './ContactList.jsx';
 import Icon from './Icon.jsx';
 import Reveal from './Reveal.jsx';
 import SectionHeading from './SectionHeading.jsx';
@@ -22,7 +23,10 @@ export default function Contact() {
             <p className="prose-text mt-6 max-w-md text-lg text-muted">
               {hyphenate(contact.intro)}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8">
+              <ContactList />
+            </div>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               {contact.actions.map(({ icon, label: action, href }, index) => (
                 <a
                   key={href}
