@@ -196,8 +196,8 @@ export const cvData = {
     { id: 'education', label: 'Education', icon: 'book' },
     { id: 'skills', label: 'Skills', icon: 'tool' },
     { id: 'projects', label: 'Projects', icon: 'folder' },
-    { id: 'documents', label: 'Documents', icon: 'document' },
     { id: 'contact', label: 'Contact', icon: 'email' },
+    { id: 'documents', label: 'Documents', icon: 'document' },
   ],
   ui: {
     downloadCv: 'Download CV',

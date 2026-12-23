@@ -35,8 +35,8 @@ export default function App() {
         <Education />
         <Skills />
         <Projects />
-        <Documents />
         <Contact />
+        <Documents />
       </main>
     </MotionConfig>
   );
