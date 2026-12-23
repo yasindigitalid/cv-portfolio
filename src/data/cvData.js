@@ -28,9 +28,9 @@ export const cvData = {
   // ---------- TENTANG SAYA ----------
   // Satu string = satu paragraf
   about: [
-    'Halo, saya Yasin. Saya belajar pemasaran sejak SMK dan mulai menangani iklan digital pada 2017, saat masih kuliah di Yogyakarta. Sejak itu saya sudah bekerja untuk tiga perusahaan, dari memasang iklan dan mengoptimasi kata kunci sampai mengelola websitenya.',
-    'Iklan, SEO, dan website sering dipegang orang yang berbeda. Saya terbiasa mengerjakan ketiganya. Jadi kalau iklan ramai diklik tetapi penjualan masih sepi, saya bisa memeriksa iklannya, halaman tujuannya, dan kata kuncinya, lalu langsung memperbaiki bagian yang bermasalah.',
-    'Materi gambar dan videonya juga bisa saya siapkan sendiri dengan Photoshop, CorelDRAW, dan Premiere Pro. Di luar pekerjaan, saya main bola, membaca, dan mengutak-atik komputer.',
+    'Halo, saya Yasin. Saya belajar pemasaran sejak SMK dan mulai menangani iklan digital pada 2017, saat masih kuliah di Yogyakarta. Sejak itu saya sudah bekerja untuk tiga perusahaan—dari memasang iklan, optimasi kata kunci, sampai mengelola website.',
+    'Iklan, SEO, dan website sering dipegang orang berbeda. Saya terbiasa mengerjakan ketiganya, jadi bisa melihat alurnya utuh. Kalau iklan ramai diklik tapi penjualan sepi, saya periksa iklannya, halaman tujuannya, dan kata kuncinya, lalu memperbaiki bagian yang bermasalah.',
+    'Materi gambar dan video juga bisa saya siapkan sendiri dengan Photoshop, CorelDRAW, dan Premiere Pro. Saya juga memahami dan terbiasa bekerja dengan AI. Yang saya utamakan: kerja sama tim, komunikatif, dan saling membantu.',
   ],
 
   // ---------- KONTAK ----------
